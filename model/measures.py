@@ -216,7 +216,7 @@ add("Headlines", "Headline 1", f"""
 VAR late = [Overdue]
 VAR perDay = [One day of sales]
 VAR extraDays = [Days sales outstanding] - [Best possible days]
-RETURN {gbp("late")} & " should have been paid by now. That is " & FORMAT ( extraDays, "0" ) & " days of sales, and each day less would bring in " & {gbp("perDay")} & "." """.rstrip())
+RETURN {gbp("late")} & " is overdue. That is " & FORMAT ( extraDays, "0" ) & " days of sales, and each day less would bring in " & {gbp("perDay")} & "." """.rstrip())
 add("Headlines", "Headline 1 note", "\"Sunday 28 December 2025, after the last entry. Amounts include VAT. Overdue means not paid by the end of the day on which it was due.\"")
 add("Headlines", "Headline 2", f"""
 VAR few = [Customers that owe half]
@@ -228,7 +228,7 @@ RETURN {count("[Customers over the limit]")} & " customers have gone over their 
 add("Headlines", "Headline 3", f"""
 VAR chased = [To chase today]
 VAR stays = [Stays open today]
-RETURN {count("[Calls today]")} & " calls today, about " & {gbp("chased")} & ". Without them, " & {gbp("stays")} & " of it would probably still be missing in two weeks." """.rstrip())
+RETURN {count("[Calls today]")} & " calls today for " & {gbp("chased")} & ". Without them, about " & {gbp("stays")} & " would still be open in two weeks." """.rstrip())
 add("Headlines", "Headline 3 note", f"""
 VAR reminders = CALCULATE ( [Accounts], 'Action'[action] = "Send a reminder" )
 VAR waiting = CALCULATE ( [Accounts], 'Action'[action] = "Wait for the promise" )

@@ -73,7 +73,7 @@ def tables(facts):
 
     late = np.where(left > 0, t - x.due, 0)
     argued = (x.argued < t) & (x.settled >= t)
-    off = facts["entry"].pivot_table(index="invoice_id", columns="what", values="amount", aggfunc="sum").reindex(np.arange(1, len(left) + 1)).fillna(0)
+    off = facts["entry"].pivot_table(index="invoice_id", columns="what", values="amount", aggfunc="sum").reindex(np.arange(1, len(left) + 1)).fillna(0).round(2)
     out["invoice"] = pd.DataFrame({
         "invoice_id": facts["invoice"]["invoice_id"], "invoice_no": "INV" + (100000 + facts["invoice"]["invoice_id"]).astype(str), "customer_id": facts["invoice"]["customer_id"], "invoiced_on": facts["invoice"]["invoiced_on"], "due_on": facts["invoice"]["due_on"],
         "paid_on": d(x.paid).where(pd.Series(x.known < t)), "net": x.invoice["net"], "gross": x.gross, "paid": off["Payment"].to_numpy(), "credited": off["Credit note"].to_numpy(), "written_off": off["Write-off"].to_numpy(), "open_amount": left,
