@@ -126,7 +126,7 @@ pytest
 ## Limits
 
 - The forecast error belongs to this generated ledger. Real customers are less regular, so a real company should run its own backtest first.
-- Over all 13 weeks together, a spreadsheet with due dates and the usual delay is nearly as good. The gain is in knowing which week.
+- Over all 13 weeks together, a spreadsheet with due dates and the usual delay is 3.0% off, against 1.6% here. The gain is mainly in knowing which week.
 - The effect of a call can be measured only because the team calls in account number order. Once the new list is in use, some calls would have to be drawn by lot to keep measuring it.
 - Everything is in pounds and in one company. Several currencies would need more than this.
 - The report uses Deneb, which has to be allowed in the tenant.
