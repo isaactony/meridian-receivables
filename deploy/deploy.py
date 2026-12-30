@@ -127,7 +127,7 @@ def deploy(ref="main", data=True, report=True):
         print(rows)
     from model.build import definition
     model = ensure(client, f"{base}/semanticModels", MODEL, definition(f"https://onelake.dfs.fabric.microsoft.com/{ws}/{lake}"))
-    fabric.refresh_dataset(MODEL, workspace=ws)
+    fabric.refresh_dataset(MODEL, workspace=ws, refresh_type="full")          # the default leaves a newly added column out
     if not report:
         return {"workspace": ws, "model": model}
     from report.build import definition as pages
