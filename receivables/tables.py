@@ -139,7 +139,7 @@ def tables(facts):
     out["loss_rate"] = lost
     broke = x.broke[x.who] < t
     v = np.where(broke, left, left * lost["loss_rate"].to_numpy()[band(late)])
-    out["invoice"]["expected_loss"] = np.where(left > 0, v, 0).round(2)
+    out["invoice"]["expected_loss"] = np.where(left > 0, v, 0)
 
     grid = np.arange(-10, 91)
     run = np.cumprod(1 - rate[:, :EARLY + 91], 1)[:, EARLY - 10:]
