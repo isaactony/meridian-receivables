@@ -1,7 +1,7 @@
 """The report reads only fields that exist, and its visuals fit their page."""
 import pytest
 
-from model.build import TABLES
+from model.build import LINKS, TABLES
 from model.measures import M
 from report import specs
 from report.build import files
@@ -33,6 +33,13 @@ def fields(x):
 def test_fields_exist(name):
     for kind, table, field in fields(VISUALS.get(name) or PAGES[name]):
         assert field in M if kind == "Measure" else field in TABLES[table][1], (table, field)
+
+
+@pytest.mark.parametrize("name", VISUALS)
+def test_columns_come_from_linked_tables(name):
+    """Two tables that only share a dimension are cross joined: every dispute would be repeated for every invoice of the customer."""
+    used = {t for kind, t, _ in fields(VISUALS[name]["visual"].get("query", {})) if kind == "Column"}
+    assert not used or any(all(t == main or (main, t) in {(a, c) for a, _, c, _ in LINKS} for t in used) for main in TABLES), used
 
 
 @pytest.mark.parametrize("name", VISUALS)

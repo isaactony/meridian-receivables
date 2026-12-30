@@ -207,7 +207,7 @@ def card(name, big, note):
 card("Card owed", f"VAR owed = [Receivables] RETURN {gbp('owed')} & \" owed to us\"", f"VAR lastYear = [Receivables a year before] VAR billed = DIVIDE ( [Invoiced in 91 days], CALCULATE ( [Invoiced in 91 days], REMOVEFILTERS ( 'Date' ), 'Date'[date] = DATE ( 2024, 12, 29 ) ) ) - 1 RETURN {gbp('lastYear')} & \" a year ago. Invoicing grew by \" & {pct('billed')}")
 card("Card overdue", f"VAR late = [Overdue] RETURN {gbp('late')} & \" overdue\"", f"VAR oldDebt = [Over 60 days] RETURN {pct('[Overdue share]')} & \" of the total, \" & {gbp('oldDebt')} & \" of it over 60 days\"")
 card("Card days", "FORMAT ( [Days sales outstanding], \"0\" ) & \" days to get paid\"", "FORMAT ( [Days sales outstanding a year before], \"0\" ) & \" a year ago. \" & FORMAT ( [Best possible days], \"0\" ) & \" if nobody paid late\"")
-card("Card cash", f"VAR soon = [Cash in the next four weeks] RETURN {gbp('soon')} & \" due in\"", f"VAR later = [Cash in the next 13 weeks] RETURN \"expected in four weeks, \" & {gbp('later')} & \" in thirteen\"")
+card("Card cash", f"VAR soon = [Cash in the next four weeks] RETURN {gbp('soon')} & \" coming in\"", f"VAR later = [Cash in the next 13 weeks] RETURN \"expected in four weeks, \" & {gbp('later')} & \" in thirteen\"")
 card("Card loss", f"VAR lossTotal = [Expected loss] RETURN {gbp('lossTotal')} & \" may be lost\"", f"VAR broke = [Expected loss, administration] + 0 RETURN {gbp('broke')} & \" of it with customers in administration\"")
 
 # ---- headlines

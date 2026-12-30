@@ -87,7 +87,7 @@ def owing():
     x = {"axis": None, "scale": {"nice": False, "range": [0, {"expr": "width - 50"}]}}
     return chart(transform=[{"filter": "datum.band_id > 0 && datum.Receivables > 0"}, {"joinaggregate": [{"op": "sum", "field": "Receivables", "as": "late"}], "groupby": ["customer"]},
                             {"window": [{"op": "dense_rank", "as": "n"}], "sort": [{"field": "late", "order": "descending"}, {"field": "customer"}]}, {"filter": "datum.n <= 20"}] + calc(words=money("datum.Receivables"), whole=money("datum.late")), layer=[
-        {"mark": {"type": "bar"}, "encoding": {"y": y, "x": q("Receivables", stack="zero", **x), "order": {"field": "band_id", "type": "quantitative"}, "color": by("band", BANDS[1:], AGES[1:], labelFontSize=11, columnPadding=9),
+        {"mark": {"type": "bar"}, "encoding": {"y": y, "x": q("Receivables", stack="zero", **x), "order": {"field": "band_id", "type": "quantitative"}, "color": by("band", BANDS[1:], AGES[1:], labelExpr="replace(datum.label, ' days', '')", title="Days late", titleOrient="left", titleFontWeight="normal", titleColor=MUTED),
                                                "tooltip": [tip("customer", "Customer"), tip("band", "Days late"), tip("words", "Owed"), tip("whole", "Overdue in all")]}},
         {"transform": [{"aggregate": [{"op": "max", "field": "late", "as": "late"}, {"op": "min", "field": "n", "as": "n"}, {"op": "min", "field": "whole", "as": "whole"}], "groupby": ["customer"]}],
          "mark": {"type": "text", "align": "left", "dx": 5, "color": INK}, "encoding": {"y": y, "x": q("late", **x), "text": {"field": "whole"}}}])

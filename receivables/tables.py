@@ -88,6 +88,7 @@ def tables(facts):
     p["days_waiting"] = ((TODAY - p["received_on"]).dt.days).where(p["not_matched"] > 0, 0)
     out["payment"] = p
     q = facts["dispute"].merge(facts["invoice"][["invoice_id", "customer_id", "gross"]], on="invoice_id")
+    q["invoice_no"] = "INV" + (100000 + q["invoice_id"]).astype(str)
     q["days_open"] = (q["closed_on"].fillna(TODAY) - q["opened_on"]).dt.days
     q["is_open"] = (q["closed_on"].isna() & (left[q["invoice_id"] - 1] > 0)).astype(int)
     q["credited"] = off["Credit note"].to_numpy()[q["invoice_id"] - 1]

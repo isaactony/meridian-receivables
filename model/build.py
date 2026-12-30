@@ -13,7 +13,7 @@ TABLES = {  # model table: (delta table, {column: type})
     "Invoice": ("invoice", {"invoice_id": I, "invoice_no": S, "customer_id": I, "invoiced_on": D, "due_on": D, "paid_on": D, "net": N, "gross": N, "paid": N, "credited": N, "written_off": N, "open_amount": N, "days_late": I, "days_overdue": I, "band_id": I, "is_open": I, "in_dispute": I, "state": S, "expected_loss": N}),
     "Balance": ("balance", {"date": D, "customer_id": I, "band_id": I, "amount": N}),
     "Payment": ("payment", {"payment_id": I, "customer_id": I, "received_on": D, "received": N, "not_matched": N, "days_waiting": I}),
-    "Dispute": ("dispute", {"invoice_id": I, "opened_on": D, "closed_on": D, "reason": S, "customer_id": I, "gross": N, "days_open": I, "is_open": I, "credited": N, "blocked": N}),
+    "Dispute": ("dispute", {"invoice_id": I, "invoice_no": S, "opened_on": D, "closed_on": D, "reason": S, "customer_id": I, "gross": N, "days_open": I, "is_open": I, "credited": N, "blocked": N}),
     "Write-off": ("write_off", {"invoice_id": I, "customer_id": I, "written_off_on": D, "lost_amount": N}),
     "Call": ("call", {"called_on": D, "customer_id": I, "outcome": S, "promised_on": D, "promised": N, "overdue": N, "came": N, "state": S}),
     "Action": ("action", {"customer_id": I, "action": S, "action_sort": I, "queue": I, "place_in_team": I, "overdue_amount": N, "disputed_amount": N, "to_chase": N, "stays_open": N, "oldest_days": I, "usual_late": N, "upper_late": N, "invoices": I, "unmatched_amount": N, "reason": S, "last_call": D,

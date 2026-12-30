@@ -88,6 +88,7 @@ def expected(folder):
     add("choice", "'Choice'[choice]", read("choice").groupby("choice")["missing"].mean(), "Missing after two weeks")
     d = read("dispute")
     add("disputes", "'Dispute'[reason]", d.groupby("reason")["blocked"].sum(), "In dispute")
+    add("dispute by invoice", "'Dispute'[invoice_no]", d[d["is_open"] == 1].groupby("invoice_no")["blocked"].sum(), "In dispute")
     add("not matched", "'Customer'[segment]", p.merge(who, on="customer_id").groupby("segment")["not_matched"].sum(), "Not matched")
     return out
 

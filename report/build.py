@@ -212,14 +212,14 @@ def calls():
     only = [keep("now", "Action.action", ["Call today"])]
     p.deneb("late", (28, 122, 500, 586), [NAME, "Customer.segment", "Place in the queue", "To chase", "Stays open without a call", "Days late now", "Usual days late", "Upper days late", "Why"], specs.late(), "How late they are, and how late they usually are",
             "The dot is the oldest invoice. The bar covers their usual delay, up to the slowest tenth. Orange is later than that", "Oldest overdue invoice of the first accounts to call against their usual delay", filters=only, phone=(0, 200, 324, 600))
-    p.deneb("actions", (548, 122, 704, 196), ["Action.action", "Action.action_sort", "Overdue on the list", "Accounts"], specs.actions(), "What should happen with every overdue account", None, "Overdue amount and number of accounts for each next step")
-    p.table("list", (548, 330, 704, 378), [("Place in the queue", "No.", 32), (NAME, "Customer", 196), ("To chase", "To chase", 60), ("Stays open without a call", "Would stay open", 100), ("Days late now", "Days late", 44), ("Why", "Why", 122), ("Last contact", "Last contact", 118)], "The calls of today, eleven for each team",
+    p.deneb("actions", (548, 122, 704, 196), ["Action.action", "Action.action_sort", "Overdue on the list", "Accounts"], specs.actions(), "What should happen with every overdue account", "Everything overdue. Amounts in dispute or less than a week late are not worth a call yet", "Overdue amount and number of accounts for each next step")
+    p.table("list", (548, 330, 704, 378), [("Place in the queue", "No.", 32), (NAME, "Customer", 180), ("To chase", "To chase", 60), ("Stays open without a call", "Would stay open", 100), ("Days late now", "Days late", 44), ("Why", "Why", 142), ("Last contact", "Last contact", 114)], "The calls of today, eleven for each team",
             "Right-click a customer and choose Drill through for every invoice", "The accounts to call today with amounts and the reason", sort=("Place in the queue", "Ascending"), row=3, text=9, bars=["Stays open without a call"], colours=[("Why", "Colour of why")], filters=only, tip="customertip", phone=(0, 808, 324, 480))
     return p
 
 
 def proof():
-    p = Page("proof", "Do calls work")
+    p = Page("proof", "Call test")
     p.top("Headline 4", "Headline 4 note")
     p.deneb("choice", (28, 122, 600, 330), ["Choice.choice", "Amount picked", "Missing after two weeks"], specs.choice(), "What 33 calls reach, by the way they are chosen", "Dark is money that really was still missing two weeks later. Light had been paid by then", "Overdue amount reached by 33 calls for four ways of choosing")
     p.deneb("effect", (656, 122, 596, 330), ["Call effect.how_late", "Call effect.how_late_sort", "Paid without a call", "Paid after a call", "Accounts called in the test"], specs.effect(), "Share of the overdue amount paid within two weeks", "By age of the oldest invoice. The team calls in account number order, so both groups are alike", "Share paid within two weeks with and without a call")
@@ -254,7 +254,7 @@ def held():
     p = Page("held", "Held up")
     p.top("Headline 7", "Headline 7 note")
     p.deneb("reasons", (28, 122, 500, 300), ["Dispute.reason", "In dispute", "Open disputes", "Dispute days"], specs.disputes(), "Open disputes, by reason", None, "Amount in dispute by reason", filters=[keep("live", "Dispute.is_open", [1], True)])
-    p.table("list", (556, 122, 696, 586), [(NAME, "Customer", 220), ("Invoice.invoice_no", "Invoice", 80), ("Dispute.reason", "Reason", 190), ("In dispute", "Amount", 80), ("Dispute days", "Days", 50)], "Every open dispute", "The oldest first", "Open disputes with reason, amount and age", sort=("Dispute days", "Descending"), row=2, text=9, filters=[keep("live", "Dispute.is_open", [1], True)], tip="customertip")
+    p.table("list", (556, 122, 696, 586), [(NAME, "Customer", 220), ("Dispute.invoice_no", "Invoice", 80), ("Dispute.reason", "Reason", 190), ("In dispute", "Amount", 80), ("Dispute days", "Days", 50)], "Every open dispute", "The oldest first", "Open disputes with reason, amount and age", sort=("Dispute days", "Descending"), row=2, text=9, filters=[keep("live", "Dispute.is_open", [1], True)], tip="customertip")
     p.table("loose", (28, 434, 500, 274), [(NAME, "Customer", 210), ("Not matched", "Received", 80), ("Days waiting", "Days waiting", 60), ("Overdue", "Overdue", 80)], "Payments without an invoice number", "Find out what they are for before anybody calls", "Payments that are not matched to an invoice", sort=("Not matched", "Descending"), row=2, text=9, filters=[at_least("loose", "Not matched")])
     return p
 
@@ -262,8 +262,8 @@ def held():
 def losses():
     p = Page("losses", "Losses")
     p.top("Headline 8", "Headline 8 note")
-    p.table("matrix", (28, 122, 620, 270), [("Band.band", "Days late", 150), ("Open, not in administration", "Owed to us", 170), ("Loss rate", "Lost in the past", 110), ("Expected loss, by age", "Expected loss", 150)], "Loss rate by age, and what it means for today", "Lost in the past is the share of all money that ever reached this age and was written off", "Receivables, loss rate and expected loss for each age",
-            sort=("Loss rate", "Ascending"), row=6, bars=["Open, not in administration", "Expected loss, by age"])
+    p.table("matrix", (28, 122, 620, 270), [("Band.band", "Days late", 150), ("Open, not in administration", "Owed, without administrations", 170), ("Loss rate", "Lost in the past", 110), ("Expected loss, by age", "Expected loss", 150)], "Loss rate by age, and what it means for today", "Lost in the past is the share of all money that ever reached this age and was written off", "Receivables, loss rate and expected loss for each age",
+            sort=("Loss rate", "Ascending"), row=3, bars=["Open, not in administration", "Expected loss, by age"], filters=[keep("bands", "Band.band_id", [0, 1, 2, 3, 4, 5], True)])
     p.deneb("written", (676, 122, 576, 270), ["Date.month_start", "Written off"], specs.written(), "Written off, by month", None, "Invoices written off in each month", filters=REPORTED)
     p.table("broke", (28, 404, 620, 306), [(NAME, "Customer", 230), ("Customer.administration_on", "In administration since", 130), ("Receivables", "Owed to us", 90), ("Expected loss", "Expected loss", 90)], "Customers in administration", "Counted as lost in full. File a claim, and stop deliveries", "Customers in administration with what they owe",
             sort=("Receivables", "Descending"), row=3, text=9, filters=[keep("broke", "Customer.in_administration", [1], True), at_least("owes", "Receivables")], tip="customertip")
