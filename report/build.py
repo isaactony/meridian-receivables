@@ -199,7 +199,7 @@ def overview():
 def owes():
     p = Page("owes", "Who owes")
     p.top("Headline 2", "Headline 2 note")
-    p.deneb("owing", (28, 122, 650, 586), [NAME, "Band.band", "Band.band_id", "Receivables"], specs.owing(), "The twenty largest overdue amounts, by days late", None, "Customers with the largest overdue amounts, split by age", filters=[at_least("large", "Overdue", 4000)])
+    p.deneb("owing", (28, 122, 650, 586), [NAME, "Band.band", "Band.band_id", "Receivables"], specs.owing(), "The twenty largest overdue amounts, by days late", None, "Customers with the largest overdue amounts, split by age", filters=[at_least("large", "Overdue at any age", 4000)])
     p.deneb("few", (706, 122, 546, 262), ["Customer.account", "Overdue"], specs.few(), "A few customers owe most of it", "Share of all overdue money", "Cumulative share of the overdue amount, from the largest debt to the smallest", filters=[at_least("some", "Overdue")])
     p.table("limit", (706, 396, 546, 312), [(NAME, "Customer", 200), ("Credit limit", "Limit", 70), ("Receivables", "Owed", 70), ("Over the limit", "Over the limit", 120), ("Oldest invoice", "Days late", 54)], "Over their credit limit", "Hover over a customer to see how the debt has grown", "Customers above their credit limit",
             sort=("Over the limit", "Descending"), row=2, text=9, bars=["Over the limit"], filters=[at_least("over", "Over the limit")], tip="customertip")

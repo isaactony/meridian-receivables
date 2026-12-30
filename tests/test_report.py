@@ -43,6 +43,14 @@ def test_columns_come_from_linked_tables(name):
 
 
 @pytest.mark.parametrize("name", VISUALS)
+def test_measure_filters_keep_whole_customers(name):
+    """A filter on a measure works on each row of the visual. With ages in the rows, a filter on Overdue would drop the small ages of a large debt."""
+    split = {t for kind, t, _ in fields(VISUALS[name]["visual"].get("query", {})) if kind == "Column"} - {"Customer"}
+    tested = {f for x in VISUALS[name].get("filterConfig", {}).get("filters", []) for kind, _, f in fields(x) if kind == "Measure"}
+    assert not (tested and split) or tested <= {"Overdue at any age"}, (tested, split)
+
+
+@pytest.mark.parametrize("name", VISUALS)
 def test_alt_text(name):
     text = VISUALS[name]["visual"]["visualContainerObjects"]["general"][0]["properties"]["altText"]["expr"]
     assert "Measure" in text or len(text["Literal"]["Value"].strip("'")) > 3

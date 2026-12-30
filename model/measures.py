@@ -95,6 +95,7 @@ SUMX (
     RETURN IF ( tooMuch > 0, tooMuch )
 )""", POUNDS)
 add("Customers", "Customers over the limit", "COUNTROWS ( FILTER ( VALUES ( 'Customer'[customer_id] ), [Over the limit] > 0 ) )", INT)
+add("Customers", "Overdue at any age", "CALCULATE ( [Overdue], REMOVEFILTERS ( 'Band' ) )", POUNDS)
 add("Customers", "Oldest invoice", "CALCULATE ( MAX ( 'Invoice'[days_overdue] ), 'Invoice'[is_open] = 1 )", INT)
 
 # ---- what to do today
