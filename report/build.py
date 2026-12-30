@@ -192,7 +192,7 @@ def overview():
     p.deneb("ageing", (28, 208, 700, 262), ["Date.week_start", "Band.band", "Band.band_id", "Receivables"], specs.ageing(), "Owed to us at the end of every week, by days late", None, "Receivables at the end of each week since 2023, split by age", filters=REPORTED, phone=(0, 624, 324, 250))
     p.deneb("days", (756, 208, 496, 262), ["Date.week_start", "Days sales outstanding", "Best possible days"], specs.days(), "Days to get paid", "Receivables divided by the sales of one day, over the last 91 days", "Days sales outstanding by week, and what it would be if everybody paid on time", filters=REPORTED, phone=(0, 882, 324, 230))
     p.table("segments", (28, 480, 1224, 232), [("Customer.segment", "Customers", 160), ("Invoiced in 52 weeks", "Invoiced in a year", 116), ("Receivables", "Owed to us", 104), ("Overdue", "Overdue", 190), ("Overdue share", "Overdue in %", 80), ("Overdue line", "Overdue in %, since 2023", 170), ("Days sales outstanding", "Days to get paid", 90),
-                                               ("Average days late in 52 weeks", "Paid days late", 90), ("In dispute", "In dispute", 84), ("Expected loss", "May be lost", 90)], None, None, "Sales, receivables, overdue amounts, days and expected loss for each kind of customer", sort=("Overdue", "Descending"), row=4, image=(22, 150), bars=["Overdue"])
+                                               ("Average days late in 52 weeks", "Paid days late", 90), ("In dispute", "In dispute", 84), ("Expected loss", "May be lost", 90)], None, None, "Sales, receivables, overdue amounts, days and expected loss for each kind of customer", sort=("Overdue", "Descending"), row=3, image=(20, 150), bars=["Overdue"])
     return p
 
 
@@ -263,7 +263,7 @@ def losses():
     p = Page("losses", "Losses")
     p.top("Headline 8", "Headline 8 note")
     p.table("matrix", (28, 122, 620, 270), [("Band.band", "Days late", 150), ("Open, not in administration", "Owed, without administrations", 170), ("Loss rate", "Lost in the past", 110), ("Expected loss, by age", "Expected loss", 150)], "Loss rate by age, and what it means for today", "Lost in the past is the share of all money that ever reached this age and was written off", "Receivables, loss rate and expected loss for each age",
-            sort=("Loss rate", "Ascending"), row=3, bars=["Open, not in administration", "Expected loss, by age"], filters=[keep("bands", "Band.band_id", [0, 1, 2, 3, 4, 5], True)])
+            sort=("Loss rate", "Ascending"), row=3, bars=["Open, not in administration", "Expected loss, by age"], filters=[keep("bands", "Band.band", specs.BANDS)])
     p.deneb("written", (676, 122, 576, 270), ["Date.month_start", "Written off"], specs.written(), "Written off, by month", None, "Invoices written off in each month", filters=REPORTED)
     p.table("broke", (28, 404, 620, 306), [(NAME, "Customer", 230), ("Customer.administration_on", "In administration since", 130), ("Receivables", "Owed to us", 90), ("Expected loss", "Expected loss", 90)], "Customers in administration", "Counted as lost in full. File a claim, and stop deliveries", "Customers in administration with what they owe",
             sort=("Receivables", "Descending"), row=3, text=9, filters=[keep("broke", "Customer.in_administration", [1], True), at_least("owes", "Receivables")], tip="customertip")
