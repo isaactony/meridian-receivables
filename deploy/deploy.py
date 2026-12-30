@@ -94,18 +94,21 @@ def make(folder):
 def load_tables(spark, folder, rows, lake):
     """Copies the files to the lakehouse and writes them as Delta tables, sorted so that Direct Lake reads them fast."""
     import notebookutils
-    notebookutils.fs.cp(f"file:{folder}", f"{lake}/Files/generated", True)
+    import pyarrow.parquet as pq
+    stage = f"{lake}/Files/generated_{int(time.time())}"          # a new folder each time, because Spark remembers the columns of a path it has read before
+    notebookutils.fs.cp(f"file:{folder}", stage, True)
     for name, n in rows.items():
-        df = spark.read.parquet(f"{lake}/Files/generated/{name}")
+        df = spark.read.parquet(f"{stage}/{name}")
         if name == "balance":
             df = df.repartitionByRange(2, "date").sortWithinPartitions("date", "band_id", "customer_id")
         else:
             df = df.coalesce(1)
         df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").option("parquet.vorder.enabled", "true").save(f"{lake}/Tables/{name}")
-        got = spark.read.format("delta").load(f"{lake}/Tables/{name}").count()
-        if got != n:
-            raise RuntimeError(f"{name}: {got} rows loaded, {n} were made")
-    notebookutils.fs.rm(f"{lake}/Files/generated", True)
+        loaded = spark.read.format("delta").load(f"{lake}/Tables/{name}")
+        missing = set(pq.read_schema(f"{folder}/{name}/part0.parquet").names) - set(loaded.columns)
+        if missing or loaded.count() != n:
+            raise RuntimeError(f"{name}: {loaded.count()} rows loaded, {n} were made, columns missing: {sorted(missing)}")
+    notebookutils.fs.rm(stage, True)
 
 
 FOLDER = "/tmp/meridian_receivables"
@@ -127,7 +130,7 @@ def deploy(ref="main", data=True, report=True):
         print(rows)
     from model.build import definition
     model = ensure(client, f"{base}/semanticModels", MODEL, definition(f"https://onelake.dfs.fabric.microsoft.com/{ws}/{lake}"))
-    fabric.refresh_dataset(MODEL, workspace=ws, refresh_type="full")          # the default leaves a newly added column out
+    fabric.refresh_dataset(MODEL, workspace=ws)
     if not report:
         return {"workspace": ws, "model": model}
     from report.build import definition as pages
