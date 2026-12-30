@@ -21,8 +21,9 @@ def accounts(x, t, rate=None):
     keep[x.broke[who] < t] = 1
     chase = (late > GRACE) & ~argued
 
-    def total(v, m=slice(None)):
-        return np.bincount(who[m], np.broadcast_to(v, len(i))[m], x.size)
+    def total(v, m=None):
+        v = np.broadcast_to(v, len(i))
+        return np.bincount(who if m is None else who[m], v if m is None else v[m], x.size)
     a = pd.DataFrame({"c": np.arange(x.size), "overdue": total(left[i]), "disputed": total(left[i], argued), "chaseable": total(left[i], chase), "stays": total(left[i] * keep, chase), "invoices": total(1.0, chase).astype(int), "unmatched": unmatched})
     a["oldest"] = pd.Series(late).groupby(who).max().reindex(a["c"]).fillna(0).astype(int)
     a["oldest_chaseable"] = pd.Series(late[chase]).groupby(who[chase]).max().reindex(a["c"]).fillna(0).astype(int)
